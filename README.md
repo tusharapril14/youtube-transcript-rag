@@ -11,8 +11,8 @@ RAG demo with FastAPI, Qdrant, and Temporal.
 ## Clone and setup
 
 ```bash
-git clone https://github.com/singhsanket143/Youtube-Transcript-Naive-Rag-Python-Langchain-Temporal-GPT.git
-cd YoutubeTranscriptRag
+git clone https://github.com/tusharapril14/youtube-transcript-rag.git
+cd youtube-transcript-rag
 
 cp .env.example .env
 # Edit .env and set OPENAI_API_KEY (required for RAG features)
