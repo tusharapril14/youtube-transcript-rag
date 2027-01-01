@@ -6,10 +6,13 @@ from langchain_qdrant import QdrantVectorStore
 from qdrant_client import QdrantClient
 from app.configs.settings import get_settings
 from app.services.embedding_service import get_embeddings
+from app.utils.logger import get_logger
 from langchain_core.documents import Document
 from qdrant_client.http.models import Distance, VectorParams
 
 DISTANCE=1536
+logger = get_logger(__name__)
+
 @lru_cache() # creating a cache for the Qdrant client to avoid reloading it multiple times
 def get_qdrant_client()-> QdrantClient:
     """Get the Qdrant client."""
@@ -41,7 +44,10 @@ class VectorStoreRepository: #This class centralizes Qdrant operations.
         except UnexpectedResponse as exc:
             if exc.status_code != 404:
                 raise
-            print(f"Collection '{self.collection_name}' does not exist. Creating it...")
+            logger.info(
+                "Collection '%s' does not exist. Creating it...",
+                self.collection_name,
+            )
             self.client.create_collection(
                 collection_name=self.collection_name,
                 vectors_config=VectorParams(
