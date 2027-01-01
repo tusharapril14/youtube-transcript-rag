@@ -1,6 +1,6 @@
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
-
+from functools import lru_cache
 # Config class 
 
 class Settings(BaseSettings):
@@ -47,7 +47,8 @@ class Settings(BaseSettings):
     #Ingestion mode
     use_temporal_ingestion: bool = False
     enable_ragas_evaluation: bool = False
-    
+
+@lru_cache()  # creating a cache for the settings to avoid reloading it multiple times
 def get_settings()-> Settings:
     """Get the application settings."""
     return Settings()
