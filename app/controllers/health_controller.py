@@ -6,6 +6,7 @@ router = APIRouter(
     prefix="/health",
     tags=["Health"],
 )
+
 @router.get("/", response_model=HealthResponse)
 async def HealthCheck() -> HealthResponse:
     """Health check endpoint to verify the application's status."""
